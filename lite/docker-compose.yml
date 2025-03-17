@@ -1,0 +1,11 @@
+version: '3'
+services:
+  music-api:
+    build: .
+    ports:
+      - "4002:8000"
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development

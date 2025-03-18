@@ -1,7 +1,9 @@
 version: '3'
 services:
-  music-api:
+  piano-api:
     build: .
+    container_name: piano-api
+    restart: always
     ports:
       - "4002:8000"
     volumes:

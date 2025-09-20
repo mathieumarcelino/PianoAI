@@ -9,6 +9,7 @@ COPY . /app
 
 # Installer les dépendances nécessaires
 RUN pip install --no-cache-dir flask
+RUN pip install --no-cache-dir flask-cors
 
 # Exposer le port 8000
 EXPOSE 8000

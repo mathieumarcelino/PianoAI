@@ -1,47 +1,64 @@
-# PianoAI
+# Piano AI
 
-**PianoAI** is an **AI-powered music generation tool** in **Python** that allows users to dynamically **create melodies** via an API.
+![Langage](https://img.shields.io/badge/Langage-Python-1d50de)
+![Langage](https://img.shields.io/badge/Langage-JavaScript-1d50de)
+![Framework](https://img.shields.io/badge/IA-TensorFlow-fa8925)
+![Framework](https://img.shields.io/badge/Framework-React-fa8925)
+![Taille](https://img.shields.io/badge/Taille-70Mo-f12222)
+![Open Source](https://badges.frapsoft.com/os/v2/open-source.svg?v=103)
 
-## Link
+Génère une mélodie au piano grâce à un réseau de neurones (LSTM, TensorFlow), à partir de
+quelques notes de départ, et la joue dans un site React.
 
-[piano.mathi3u.com](https://piano.mathi3u.com/)
+Le projet est accessible en ligne sur **[piano.mathi3u.com](https://piano.mathi3u.com/)**.
 
-## Example
+<p align="center">
+	<img src="resources/misc/thumbnail.png" width="750">
+</p>
 
-| Letter | Note   |
-|--------|--------|
-| A      | La     |
-| B      | Si     |
-| C      | Do     |
-| D      | Ré     |
-| E      | Mi     |
-| F      | Fa     |
-| G      | Sol    |
+## 📋 Sommaire
 
-### Request :
-```sh
-GET http://localhost:8000/music/g/a%20a%20a/52/0.5
+* **[📋 Sommaire](#-sommaire)**
+* **[🛠️ Installation](#%EF%B8%8F-installation)**
+	* [📦 Dépendances](#-dépendances)
+	* [🚀 Lancement](#-lancement)
+* **[🙏 Crédits](#-crédits)**
+
+## 🛠️ Installation
+
+### 📦 Dépendances
+
+Docker pour l'API (Python 3.7, TensorFlow 1.15 et le modèle de `model/`), Node ≥ 18 pour le site
+(dossier `front/`)
+
+```console
+$ cd front && npm ci
 ```
-- a%20a%20a (a a a) : The prompt, the first ones that start the melody
-- 52 : Length of the response
-- 0.5 : Creativity of the response
 
+### 🚀 Lancement
 
-### Response :
+Lancer l'API, qui charge le modèle puis répond sur `/music/g/<notes>/<longueur>/<créativité>`
+
+```console
+$ docker compose up --build
 ```
-a a a d b3 d b a f d e2 d e f g f e d e f g a b c d c b a b a g f g a b c b
+
+Lancer le site, qui relaie les appels `/api` vers l'API locale
+
+```console
+$ cd front && npm start
 ```
 
-## Usage
-#### Clone the repository
-   ```sh
-   git clone https://github.com/mathieumarcelino/PianoAIAPI.git
-   ```
+Le site est alors accessible sur **[http://localhost:3000](http://localhost:3000)**.
 
-#### Build and run the project using Docker
-   ```sh
-   docker-compose up --build
-   ```
+Variante légère, sans TensorFlow : le dossier `lite/` sert des mélodies précalculées par le modèle
+pour toutes les amorces de 3 notes jouées par le site
 
-#### Access the application
-   [http://localhost:8000/music/g/[prompt]/[length]/[creativity]](http://localhost:8000/music/g/a%20a%20a/100/0.5)
+```console
+$ cd lite && pip install -r requirements.txt
+$ python app.py
+```
+
+## 🙏 Crédits
+
+* [**Mathieu Marcelino**](https://github.com/mathieumarcelino) — créateur du projet.

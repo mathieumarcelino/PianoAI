@@ -1,0 +1,18 @@
+version: '3'
+
+networks:
+  proxy:
+    external: true
+
+services:
+  piano-api:
+    container_name: piano-api
+    restart: always
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+    networks:
+      - proxy

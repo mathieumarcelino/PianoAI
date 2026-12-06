@@ -84,6 +84,7 @@ modelMusic = ModelLoader('music')
 
 # m.fit(X, Y, validation_set=0.1, batch_size=128, n_epoch=1, run_id='contes')
 
+@app.route('/api/music/g/<seed>/<size>/<temp>')
 @app.route('/music/g/<seed>/<size>/<temp>')
 def cgentemp(seed=None, size=None, temp=None):
     try:
